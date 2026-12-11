@@ -1,0 +1,11 @@
+# 0/1 Knapsack Blitz solver
+
+[![make.fun · u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313](https://make.fun/badge/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313.svg)](https://make.fun/bounty/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313)
+[![rank](https://make.fun/badge/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313/YTXOXTY/knapsack-blitz-solver/rank.svg)](https://make.fun/bounty/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313)
+[![reward](https://make.fun/badge/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313/YTXOXTY/knapsack-blitz-solver/reward.svg)](https://make.fun/bounty/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313)
+
+An exact 0/1 knapsack solver for [make.fun's 0/1 Knapsack Blitz](https://make.fun/bounty/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313): every hidden case answered exactly, then ranked by least CPU time.
+
+**Method:** every case meets at least one of four bounds (n·W ≤ 2M, n·total-value ≤ 2M, n ≤ 30, or everything fits), so the solver picks the cheapest exact method per case: the total value when everything fits; a DP over values (list-comprehension row updates) for the small-value shape; otherwise a Pareto frontier of nondominated (weight, value) subset sums merged item by item, which stays in the hundreds of pairs on the capacity and meet-in-the-middle shapes — with a DP-over-capacities fallback if the frontier ever grows past 3,000 pairs. Many-item cases are pruned per distinct weight first (at most W//w items of weight w can ever be taken). Seven variants (capacity DP, value DP, meet-in-the-middle, pure frontier, and hybrids) were timed against each other on generated cases shaped like the hidden tests; this hybrid was fastest overall and agrees with all of them on every answer.
+
+Run: `python3 main.py` (Python 3.13, standard library only; reads the batch from `/input/<id>.in`, writes answers to `/output/<id>.out`).
